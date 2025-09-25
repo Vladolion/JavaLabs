@@ -1,17 +1,82 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Scanner sc = new Scanner(System.in);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        Category electronics = new Category(1, "Електроніка");
+        Category smartphones = new Category(2, "Смартфони");
+        Category accessories = new Category(3, "Аксесуари");
+
+        // Створення об'єктів класу Product
+        Product product1 = new Product(1, "Ноутбук", 19999.99, "Високопродуктивний ноутбук для роботи та ігор", electronics);
+        Product product2 = new Product(2, "Смартфон", 12999.50, "Смартфон з великим екраном та високою автономністю", smartphones);
+        Product product3 = new Product(3, "Навушники", 2499.00, "Бездротові навушники з шумозаглушенням", accessories);
+
+        // Виведення інформації про товари
+        System.out.println(product1);
+        System.out.println(product2);
+        System.out.println(product3);
+
+        // Створення кошика
+        Cart cart = new Cart();
+        while (true) {
+            System.out.println("\nВиберіть опцію:");
+            System.out.println("1 - Переглянути список товарів");
+            System.out.println("2 - Додати товар до кошика");
+            System.out.println("3 - Переглянути кошик");
+            System.out.println("4 - Зробити замовлення");
+            System.out.println("0 - Вийти");
+
+            int choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    System.out.println(product1);
+                    System.out.println(product2);
+                    System.out.println(product3);
+                    break;
+                case 2:
+                    System.out.println("Введіть ID товару для додавання до кошика:");
+                    int id = sc.nextInt();
+                    // Проста логіка додавання, для прикладу використаємо ID для вибору
+                    if (id == 1) cart.addProduct(product1);
+                    else if (id == 2) cart.addProduct(product2);
+                    else if (id == 3) cart.addProduct(product3);
+                    else System.out.println("Товар з таким ID не знайдено");
+                    break;
+                case 3:
+                    System.out.println(cart);
+                    break;
+                case 4:
+                    if (cart.getProducts().isEmpty()) {
+                        System.out.println("Кошик порожній. Додайте товари перед оформленням замовлення.");
+                    } else {
+                        Order order = new Order(cart);
+                        System.out.println("Замовлення оформлено:");
+                        System.out.println(order);
+                        cart.clear(); // Метод для очищення кошика, який потрібно реалізувати в класі Cart
+                    }
+                    break;
+
+                case 0:
+                    System.out.println("Дякуємо, що використовували наш магазин!");
+                    return;
+                default:
+                    System.out.println("Невідома опція. Спробуйте ще раз.");
+                    break;
+            }
+
+            // Виведення інформації про товари в кошику
+            System.out.println(cart);
+            // Припустимо, користувач вирішив видалити навушники з кошика
+            cart.removeProduct(product3);
+            // Виведення оновленої інформації про товари в кошику
+            System.out.println("\nПісля видалення товару:");
+            System.out.println(cart);
+
+
         }
     }
 }
